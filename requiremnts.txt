@@ -1,0 +1,8 @@
+Flask
+Flask-RESTful
+Flask-SQLAlchemy
+Flask-Migrate
+pymysql  # if using MySQL
+psycopg2-binary  # if using PostgreSQL
+python-dotenv
+cryptography>=42.0.0

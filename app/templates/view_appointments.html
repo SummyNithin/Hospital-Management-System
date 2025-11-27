@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Appointments</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">My Appointments</h2>
+
+    {% if appointments %}
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                    <tr>
+                        <td>
+                            {% if appointment.doctor %}
+                                {{ appointment.doctor.name }}
+                                {% if appointment.doctor.specialization %}
+                                    ({{ appointment.doctor.specialization }})
+                                {% endif %}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>{{ appointment.date.strftime('%b %d, %Y') if appointment.date else 'N/A' }}</td>
+                        <td>{{ appointment.start_time.strftime('%I:%M %p') if appointment.start_time else 'N/A' }}</td>
+                        <td>{{ appointment.end_time.strftime('%I:%M %p') if appointment.end_time else 'N/A' }}</td>
+                        <td>
+                            {% if appointment.status == 'Cancelled' %}
+                                <span class="badge bg-danger">{{ appointment.status }}</span>
+                            {% elif appointment.status == 'Confirmed' %}
+                                <span class="badge bg-success">{{ appointment.status }}</span>
+                            {% elif appointment.status == 'Requested' %}
+                                <span class="badge bg-warning text-dark">{{ appointment.status }}</span>
+                            {% else %}
+                                {{ appointment.status }}
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            {% if appointment.status != 'Cancelled' %}
+                                <form action="{{ url_for('main.cancel_appointment', appointment_id=appointment.id) }}" method="post" onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+                                    <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                                </form>
+                            {% else %}
+                                <button class="btn btn-secondary btn-sm" disabled>Cancelled</button>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-center">No appointments booked yet.</p>
+    {% endif %}
+
+    <div class="text-center mt-3">
+        <a href="{{ url_for('main.patient_dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

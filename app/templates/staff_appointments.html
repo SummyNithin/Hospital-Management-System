@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">All Appointments</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for a in appointments %}
+            <tr>
+                <td>{{ a.patient.name }}</td>
+                <td>{{ a.doctor.name }}</td>
+                <td>{{ a.date }}</td>
+                <td>{{ a.start_time.strftime('%I:%M %p') }}</td>
+                <td><strong>{{ a.status }}</strong></td>
+
+                <td>
+                    {% if a.status == "Requested" %}
+                        <a href="{{ url_for('main.staff_update_appointment', appointment_id=a.id, action='approve') }}" class="btn btn-success btn-sm">Approve</a>
+                        <a href="{{ url_for('main.staff_update_appointment', appointment_id=a.id, action='reject') }}" class="btn btn-danger btn-sm">Reject</a>
+                    {% endif %}
+
+                    {% if a.status not in ["Cancelled", "Rejected"] %}
+                        <a href="{{ url_for('main.staff_update_appointment', appointment_id=a.id, action='cancel') }}" class="btn btn-warning btn-sm">Cancel</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

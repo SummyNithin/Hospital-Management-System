@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emergency Services</title>
+</head>
+<body>
+    <h2>Emergency Services</h2>
+    <ul>
+        <li>Call Emergency: 911</li>
+        <li>Nearest Hospital: {{ nearest_hospital }}</li>
+        <li>Available Doctors on Duty: 
+            <ul>
+                {% for doctor in doctors_on_duty %}
+                <li>Dr. {{ doctor.username }}</li>
+                {% endfor %}
+            </ul>
+        </li>
+    </ul>
+    <p><a href="{{ url_for('user.logout') }}">Logout</a></p>
+</body>
+</html>

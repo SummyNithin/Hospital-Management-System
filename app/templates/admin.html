@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <h2>Welcome, Admin {{ current_user.username }}</h2>
+
+    <h3>Manage Users</h3>
+    <a href="{{ url_for('auth.admin_dashboard') }}">Doctors</a> |
+    <a href="{{ url_for('auth.admin_dashboard') }}">Patients</a> |
+    <a href="{{ url_for('auth.admin_dashboard') }}">Staff</a>
+
+    <h3>Manage Appointments</h3>
+    <a href="{{ url_for('auth.admin_dashboard') }}">View Appointments</a>
+
+    <h3>Manage Rooms</h3>
+    <a href="{{ url_for('auth.admin_dashboard') }}">Check Room Availability</a>
+
+    <h3>Emergency Services</h3>
+    <a href="{{ url_for('auth.admin_dashboard') }}">Emergency</a>
+
+    <p><a href="{{ url_for('auth.logout') }}">Logout</a></p>
+</body>
+</html>
